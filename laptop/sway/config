@@ -84,7 +84,7 @@ set $ws6  "6: Notes  "
 set $ws7  "7: Chrome "
 set $ws8  "8: XnView MP"
 set $ws9  "9: ChatGPT"
-set $ws10 "10: "
+set $ws10 "10: Music"
 
 bindsym $mod+1 workspace number $ws1
 bindsym $mod+2 workspace number $ws2
@@ -203,6 +203,7 @@ exec "export XDG_CURRENT_DESKTOP=sway XDG_SESSION_DESKTOP=sway XDG_SESSION_TYPE=
     dbus-update-activation-environment --systemd WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE; \
     copyq & blueman-tray & nm-applet --indicator & \
     sakura & code & firefox & Telegram & google-chrome & \
+    WAYLAND_DISPLAY=wayland-1 wayvnc 192.168.10.149 & \
     if test -x ~/.local/bin/keyguard; then ~/.local/bin/keyguard & fi; \
     if test -x ~/.local/bin/notesnook; then ~/.local/bin/notesnook & fi; \
     if test -x /usr/bin/chatgpt; then /usr/bin/chatgpt & fi; \
