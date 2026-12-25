@@ -43,15 +43,9 @@ warning_mem = 70
 critical_mem = 90
 
 [[block]]
-block = "weather"
-format = " $icon $weather ($location) $temp, $wind m/s $direction "
-format_alt = " $icon_ffin Forecast (9 hour avg) {$temp_favg ({$temp_fmin}-{$temp_fmax})|Unavailable} "
-[block.service]
-name = "openweathermap"
-api_key = ""
-city_id = "616052"
-units = "metric"
-forecast_hours = 3
+block = "custom"
+command = "curl -fsS --max-time 8 'https://wttr.in/Yerevan?format=1' || echo '—'"
+interval = 600
 
 [[block]]
 block = "battery"
@@ -113,4 +107,10 @@ command = "echo \uf011" # assumes fontawesome icons
 interval = "once"
 [[block.click]]
 button = "left"
-cmd = "systemctl `echo -e 'suspend\npoweroff\nreboot' | dmenu`"
+cmd = '''
+action=$(printf '%s\n' suspend poweroff reboot | wofi --dmenu --gtk-dark)
+case "$action" in
+    suspend|poweroff|reboot) systemctl "$action" ;;
+esac
+'''
+
