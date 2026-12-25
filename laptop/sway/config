@@ -198,6 +198,7 @@ bar {
 ### ------------------------------------------------------------
 # Keep portal activation and GUI startup in the same shell, in that order.
 workspace --no-auto-back-and-forth number $ws1
+exec swaylock -f
 exec "export XDG_CURRENT_DESKTOP=sway XDG_SESSION_DESKTOP=sway XDG_SESSION_TYPE=wayland; \
     dbus-update-activation-environment --systemd WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE; \
     copyq & blueman-tray & nm-applet --indicator & \
