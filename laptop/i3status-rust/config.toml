@@ -48,7 +48,7 @@ format = " $icon $weather ($location) $temp, $wind m/s $direction "
 format_alt = " $icon_ffin Forecast (9 hour avg) {$temp_favg ({$temp_fmin}-{$temp_fmax})|Unavailable} "
 [block.service]
 name = "openweathermap"
-api_key = "3aa2b4142ad8e22aedaeab172eb3c8cb"
+api_key = ""
 city_id = "616052"
 units = "metric"
 forecast_hours = 3
