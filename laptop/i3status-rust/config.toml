@@ -1,0 +1,116 @@
+icons_format = "{icon}"
+
+[theme]
+theme = "srcery"
+[theme.overrides]
+idle_bg = "#123456"
+idle_fg = "#abcdef"
+
+[icons]
+icons = "awesome4"
+[icons.overrides]
+bat = ["|E|", "|_|", "|=|", "|F|"]
+bat_charging = "|^| "
+
+[[block]]
+block = "focused_window"
+[block.format]
+full = " $title.str(max_w:15) |"
+short = " $title.str(max_w:10) |"
+
+[[block]]
+block = "cpu"
+interval = 1
+format = " $icon $barchart $utilization "
+format_alt = " $icon $frequency{ $boost|} "
+
+[[block]]
+block = "disk_space"
+path = "/"
+info_type = "available"
+alert_unit = "GB"
+interval = 600
+warning = 10.0
+alert = 1.0
+format = " $icon root: $available.eng(w:2) "
+
+[[block]]
+block = "memory"
+format = " $icon $mem_avail.eng(prefix:M)/$mem_total.eng(prefix:M)($mem_total_used_percents.eng(w:2)) "
+format_alt = " $icon_swap $swap_free.eng(w:3,u:B,p:M)/$swap_total.eng(w:3,u:B,p:M)($swap_used_percents.eng(w:2)) "
+interval = 30
+warning_mem = 70
+critical_mem = 90
+
+[[block]]
+block = "weather"
+format = " $icon $weather ($location) $temp, $wind m/s $direction "
+format_alt = " $icon_ffin Forecast (9 hour avg) {$temp_favg ({$temp_fmin}-{$temp_fmax})|Unavailable} "
+[block.service]
+name = "openweathermap"
+api_key = "3aa2b4142ad8e22aedaeab172eb3c8cb"
+city_id = "616052"
+units = "metric"
+forecast_hours = 3
+
+[[block]]
+block = "battery"
+format = " $percentage {$time_remaining.dur(hms:true, min_unit:m) |}"
+device = "BAT0"
+driver = "sysfs"
+
+[[block]]
+block = "temperature"
+chip = "k10temp-*"  # для AMD Ryzen
+format = " $icon $max "
+
+[[block]]
+block = "custom"
+command = '''
+INFO=$(acpi -b)
+PERCENT=$(echo "$INFO" | awk -F'[ ,]+' '{print $4}' | tr -d '%')
+STATE=$(echo "$INFO" | awk -F': ' '{print $2}' | awk -F',' '{print $1}')
+
+if [ "$STATE" = "Charging" ]; then
+    ICON=""
+elif [ "$PERCENT" -ge 80 ]; then
+    ICON=""
+elif [ "$PERCENT" -ge 50 ]; then
+    ICON=""
+elif [ "$PERCENT" -ge 20 ]; then
+    ICON=""
+else
+    ICON=""
+fi
+
+echo " $ICON $PERCENT%"
+'''
+interval = 30
+
+[[block.click]]
+button = "left"
+cmd = "notify-send 'Battery' \"$(acpi -b)\""
+
+
+[[block]]
+block = "sound"
+
+[[block]]
+block = "time"
+interval = 30
+[block.format]
+full = " $icon $timestamp.datetime(f:'%a %d.%m.%Y %R %Z') "
+short = " $icon $timestamp.datetime(f:%R) "
+
+[[block]]
+block = "keyboard_layout"
+driver = "sway"
+format = " {$layout}"
+
+[[block]]
+block = "custom"
+command = "echo \uf011" # assumes fontawesome icons
+interval = "once"
+[[block.click]]
+button = "left"
+cmd = "systemctl `echo -e 'suspend\npoweroff\nreboot' | dmenu`"

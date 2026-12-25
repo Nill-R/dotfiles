@@ -1,0 +1,6 @@
+ignore-empty-password
+font=Ubuntu
+
+clock
+timestr=%R
+datestr=%a, %e of %B
