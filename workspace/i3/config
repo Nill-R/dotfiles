@@ -84,7 +84,7 @@ set $ws5 "5: IM  "
 set $ws6 "6: Notes  "
 set $ws7 "7: Chrome "
 set $ws8 "8: XnView MP"
-set $ws9 "9: "
+set $ws9 "9: ChatGPT"
 set $ws10 "10: "
 
 # switch to workspace
@@ -166,7 +166,7 @@ assign [class="(?i)Navigator"] $ws3
 assign [class="(?i)Yandex-browser"] $ws3
 
 assign [class="(?i)bitwarden"] $ws4
-assign [class="(?i)keyguard"] $ws4
+assign [title="(?i)keyguard"] $ws4
 
 assign [class="TelegramDesktop"] $ws5
 
@@ -177,6 +177,9 @@ assign [class="(?i)microsoft-edge"] $ws7
 assign [class="(?i)chrome"] $ws7
 
 assign [class="XnView"] $ws8
+
+assign [title="(?i)chatgpt"] $ws9
+
 #
 for_window [title="Picture-in-Picture"] sticky enable
 
@@ -221,7 +224,7 @@ bar {
 ################################################################################################################
 # autostart
 ################################################################################################################
-exec_always --no-startup-id "/usr/bin/setxkbmap -model pc105 -layout us,ru -variant ,, -option grp:caps_toggle,lv3:ralt_switch,misc:typo"
+exec_always --no-startup-id "/usr/bin/setxkbmap -model pc105 -layout us,ru -variant ,, -option grp:win_space_toggle,lv3:ralt_switch,misc:typo"
 exec --no-startup-id gxkb
 exec --no-startup-id /usr/bin/copyq
 exec --no-startup-id /usr/bin/vmware-user-suid-wrapper
@@ -232,9 +235,10 @@ exec --no-startup-id i3-msg 'exec /usr/bin/sakura'
 exec --no-startup-id i3-msg 'exec /usr/bin/code'
 exec --no-startup-id i3-msg 'exec /usr/bin/firefox-nightly'
 exec --no-startup-id i3-msg 'exec ~/.local/bin/notesnook'
-exec --no-startup-id i3-msg 'exec flatpak run com.artemchep.keyguard'
+exec --no-startup-id i3-msg 'exec ~/.local/bin/keyguard'
 #exec --no-startup-id i3-msg 'exec ~/bin/Telegram'
 exec --no-startup-id i3-msg 'exec /usr/bin/google-chrome'
+exec --no-startup-id i3-msg 'exec /usr/bin/chatgpt'
 exec --no-startup-id i3-msg 'workspace $ws1'
 ################################################################################################################
 # End autostart
