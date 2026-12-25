@@ -157,8 +157,8 @@ hide_edge_borders both
 ### ------------------------------------------------------------
 assign [app_id="(?i)(sakura)"] workspace number $ws1
 assign [class="(?i)(sakura)"] workspace number $ws1
-assign [app_id="(?i)(^|[.])(code(-oss|-insiders)?|antigravity)$"] workspace number $ws2
-assign [class="(?i)(^|[.])(code(-oss|-insiders)?|antigravity)$"] workspace number $ws2
+assign [app_id="(?i)(^|[.])((vs)?code(-oss|-insiders)?|antigravity)$"] workspace number $ws2
+assign [class="(?i)(^|[.])((vs)?code(-oss|-insiders)?|antigravity)$"] workspace number $ws2
 assign [app_id="(?i)(firefox|navigator|yandex-browser)"] workspace number $ws3
 assign [class="(?i)(firefox|navigator|yandex-browser)"] workspace number $ws3
 assign [app_id="(?i)(bitwarden|keyguard)"] workspace number $ws4
@@ -178,8 +178,8 @@ assign [class="(?i)(spotify)"] workspace number $ws10
 assign [title="(?i)keyguard"] workspace number $ws4
 assign [title="(?i)chatgpt"] workspace number $ws9
 
-for_window [app_id="(?i)(firefox|(^|[.])code(-oss|-insiders)?$|antigravity|chrome|keyguard|xnview)"] border pixel 0
-for_window [class="(?i)(firefox|(^|[.])code(-oss|-insiders)?$|antigravity|chrome|keyguard|xnview)"] border pixel 0
+for_window [app_id="(?i)(firefox|(^|[.])(vs)?code(-oss|-insiders)?$|antigravity|chrome|keyguard|xnview)"] border pixel 0
+for_window [class="(?i)(firefox|(^|[.])(vs)?code(-oss|-insiders)?$|antigravity|chrome|keyguard|xnview)"] border pixel 0
 for_window [app_id="(?i)(rustdesk|copyq)"] floating enable, border normal 0
 for_window [class="(?i)(rustdesk|copyq)"] floating enable, border normal 0
 
