@@ -205,6 +205,6 @@ exec "export XDG_CURRENT_DESKTOP=sway XDG_SESSION_DESKTOP=sway XDG_SESSION_TYPE=
     sakura & code & firefox & Telegram & google-chrome & \
     WAYLAND_DISPLAY=wayland-1 wayvnc 192.168.10.149 & \
     if test -x ~/.local/bin/keyguard; then ~/.local/bin/keyguard & fi; \
-    if test -x ~/.local/bin/notesnook; then ~/.local/bin/notesnook & fi; \
+    if test -x ~/.local/bin/notesnook; then ~/.local/bin/notesnook --ozone-platform=wayland & fi; \
     if test -x /usr/bin/chatgpt; then /usr/bin/chatgpt & fi; \
     spotify &"
